@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi‑Tango — Restaurant argentin à Bruxelles</title>
+  <meta name="description" content="Mi‑Tango à Bruxelles : viandes argentines grillées au feu, empanadas maison, chimichurri, ambiance chaleureuse et service attentionné. Réservez votre table." />
+  <style>
+    :root{
+      --bg:#ffffff; --bg-soft:#f7f5f1; --text:#0d0f12; --muted:#61656b;
+      --gold:#b08a3e; --gold-2:#d7b770; --line:rgba(13,15,18,0.08);
+      --radius:20px; --radius-sm:14px; --shadow:0 16px 40px rgba(13,15,18,0.10);
+      --shadow-soft:0 8px 20px rgba(13,15,18,0.06); --maxw:1180px;
+    }
+    *{box-sizing:border-box;} html{scroll-behavior:smooth;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;}
+    a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;}
+    .container{width:min(var(--maxw),92vw);margin:auto;} .section{padding:88px 0;}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-weight:700;font-size:12px;color:var(--muted);}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,34px);margin:0 0 8px;letter-spacing:.01em;}
+    .sub{color:var(--muted);max-width:78ch;font-size:16px;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;border:1px solid var(--gold);background:#fff;color:var(--text);transition:.25s ease;cursor:pointer;box-shadow:var(--shadow-soft);}
+    .btn:hover{transform:translateY(-1px);background:rgba(176,138,62,0.07);}
+    .btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent;color:#0b0906;box-shadow:0 12px 30px rgba(176,138,62,0.35);}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted);background:#fff;box-shadow:var(--shadow-soft);}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.9);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+    .brand{letter-spacing:.22em;text-transform:uppercase;font-weight:800;font-size:12px;display:flex;align-items:center;gap:10px;}
+    .brand .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 0 0 4px rgba(176,138,62,0.12);}
+    nav ul{list-style:none;display:flex;gap:18px;padding:0;margin:0;font-size:13px;color:var(--muted);}
+    nav a{padding:8px;border-radius:8px;} nav a:hover{color:var(--text);background:rgba(13,15,18,0.04);}
+    .nav-actions{display:flex;gap:10px;align-items:center;} .burger{display:none;}
+    .mobile-menu{display:none !important;padding:10px 0 18px;border-top:1px solid var(--line);}
+    .mobile-menu a{display:block;padding:10px 0;color:var(--muted);}
+    .mobile-menu a:hover{color:var(--text);}
+    @media(max-width:820px){nav ul{display:none;} .burger{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;} .mobile-menu.open{display:block !important;}}
+
+    .hero{position:relative;min-height:82vh;display:grid;place-items:center;color:#fff;overflow:hidden;}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.38),rgba(0,0,0,0.70));z-index:1;}
+    .hero-slides{position:absolute;inset:0;z-index:0;}
+    .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 2.4s ease;}
+    .hero-slide.active{opacity:1;transform:scale(1.0);}
+    .hero-inner{position:relative;z-index:2;width:min(1100px,92vw);display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:end;padding:108px 0 84px;}
+    .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,64px);line-height:1.05;margin:10px 0 12px;}
+    .hero p{font-size:clamp(15px,1.9vw,19px);max-width:62ch;}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;}
+    .hero .pill{background:rgba(255,255,255,0.97);}
+    .hero-card{background:rgba(255,255,255,0.98);color:var(--text);border-radius:calc(var(--radius) + 2px);padding:18px;box-shadow:var(--shadow);}
+    .hero-card .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+    .hero-card .row:last-child{border-bottom:0;}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+
+    .hero-controls{position:absolute;inset:auto 0 24px 0;z-index:3;display:flex;justify-content:center;pointer-events:none;}
+    .hero-dots{display:flex;gap:8px;pointer-events:auto;background:rgba(255,255,255,0.92);padding:8px 10px;border-radius:999px;border:1px solid rgba(13,15,18,0.06);box-shadow:var(--shadow);}
+    .dotbtn{width:8px;height:8px;border-radius:50%;border:0;background:rgba(13,15,18,0.28);cursor:pointer;transition:.2s ease;}
+    .dotbtn.active{background:linear-gradient(135deg,var(--gold),var(--gold-2));transform:scale(1.25);}
+    .hero-arrows{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 18px;pointer-events:none;}
+    .arrow{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,0.85);background:rgba(255,255,255,0.10);color:#fff;font-size:20px;font-weight:800;display:grid;place-items:center;cursor:pointer;transition:.2s ease;}
+    .arrow:hover{background:rgba(255,255,255,0.22);transform:translateY(-1px);}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+    .split .box{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-soft);}
+    .split .imgbox{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+    .split .imgbox img{height:430px;width:100%;object-fit:cover;}
+    @media(max-width:900px){.split{grid-template-columns:1fr;}.split .imgbox img{height:300px;}}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow);}
+    .card img{height:220px;object-fit:cover;}
+    .card .content{padding:16px;}
+    .card h3{margin:0 0 6px;font-size:17px;}
+    .card p{margin:0;color:var(--muted);font-size:15px;}
+    @media(max-width:900px){.cards{grid-template-columns:1fr;}}
+
+    .masonry{columns:3 260px;column-gap:14px;margin-top:18px;}
+    .masonry figure{margin:0 0 14px;break-inside:avoid;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;position:relative;}
+    .masonry img{width:100%;height:auto;transition:transform .6s ease;}
+    .masonry figure:hover img{transform:scale(1.03);}
+    .masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:12px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.65));}
+
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+    .review{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow-soft);color:var(--muted);font-size:15px;position:relative;}
+    .review::before{content:"“";position:absolute;top:-12px;left:12px;font-size:48px;color:rgba(176,138,62,0.22);font-family:Georgia,serif;}
+    .review .who{margin-top:8px;color:var(--text);font-weight:800;font-size:13px;}
+    @media(max-width:900px){.reviews{grid-template-columns:1fr;}}
+
+    .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:14px;margin-top:18px;}
+    .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px;box-shadow:var(--shadow);}
+    .contact-list{display:grid;gap:12px;color:var(--muted);font-size:15px;}
+    .contact-list b{color:var(--text);}
+    .map{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:380px;}
+    .map iframe{width:100%;height:100%;border:0;}
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;}
+    .soft-band{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top"><span class="dot"></span> MI‑TANGO</a>
+    <nav>
+      <ul>
+        <li><a href="#about">Le restaurant</a></li>
+        <li><a href="#signatures">Plats stars</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#reviews">Avis</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#about">Le restaurant</a>
+        <a href="#signatures">Plats stars</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#reviews">Avis</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="#gallery">Photos</a>
+      <a class="btn primary" href="https://www.thefork.be/restaurant/mi-tango-r60470" target="_blank" rel="noopener">Réserver</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-slides">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Argentine au feu de bois • Bruxelles</div>
+      <span class="pill">Parrillada & empanadas maison</span>
+      <h1>Le goût de Buenos Aires, à deux pas du quartier européen.</h1>
+      <p>
+        Mi‑Tango, c’est l’adresse qu’on recommande les yeux fermés : une viande argentine
+        sélectionnée avec soin, grillée à la perfection, une sauce chimichurri addictive
+        et une générosité qui fait revenir.
+      </p>
+
+      <div class="hero-badges">
+        <span class="pill">Viandes grillées impeccables</span>
+        <span class="pill">Empanadas croustillantes</span>
+        <span class="pill">Chimichurri maison</span>
+        <span class="pill">Cadre chaleureux & romantique</span>
+        <span class="pill">Service attentionné</span>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="https://www.thefork.be/restaurant/mi-tango-r60470" target="_blank" rel="noopener">Réserver une table</a>
+        <a class="btn" href="https://wa.me/32494687149" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="row"><div><b>Adresse</b></div><div>Rue de Spa 31, 1000 Bruxelles</div></div>
+      <div class="row"><div><b>Téléphone</b></div><div><a href="tel:+32494687149">+32 494 68 71 49</a></div></div>
+      <div class="row"><div><b>Horaires</b></div><div>Lun–Ven 12h–14h30 / 19h–22h</div></div>
+      <div class="row"><div><b>Samedi</b></div><div>19h–22h30</div></div>
+      <div class="row"><div><b>Dimanche</b></div><div>Fermé</div></div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Mi%20Tango%20Rue%20de%20Spa%2031%201000%20Bruxelles" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn" href="https://www.thefork.be/restaurant/mi-tango-r60470" target="_blank" rel="noopener">Réserver</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-arrows">
+    <button class="arrow" id="prevBtn" aria-label="Previous">‹</button>
+    <button class="arrow" id="nextBtn" aria-label="Next">›</button>
+  </div>
+
+  <div class="hero-controls">
+    <div class="hero-dots" id="dots">
+      <button class="dotbtn active" aria-label="Slide 1"></button>
+      <button class="dotbtn" aria-label="Slide 2"></button>
+      <button class="dotbtn" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container split">
+    <div class="box">
+      <div class="eyebrow">L’esprit Mi‑Tango</div>
+      <h2>La parrilla argentine, sans compromis.</h2>
+      <p class="sub">
+        Niché rue de Spa, Mi‑Tango est une petite adresse discrète… mais culte pour les amateurs de viande.
+        Les avis sont unanimes : cuisson maîtrisée, morceaux tendres et savoureux, portions généreuses,
+        et une ambiance à la fois conviviale et romantique. On retrouve ici l’Argentine vraie :
+        le gril, le bon vin, le tango en fond, et la chaleur de l’accueil.
+      </p>
+      <p class="sub">
+        Que ce soit pour une parrillada à partager, un lomo fondant ou des empanadas dorées,
+        tout est fait maison avec une constance saluée par des centaines de clients.
+      </p>
+    </div>
+    <div class="imgbox">
+      <img src="images/g-1.png" alt="Ambiance Mi‑Tango">
+    </div>
+  </div>
+</section>
+
+<section class="section soft-band" id="signatures">
+  <div class="container">
+    <div class="eyebrow">Incontournables</div>
+    <h2>Les plats stars</h2>
+    <p class="sub">
+      La carte célèbre la tradition argentine : viandes grillées, chimichurri, et classiques généreux.
+      Voici les favoris des habitués.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <img src="images/g-2.png" alt="Parrillada argentine">
+        <div class="content">
+          <h3>Parrillada à partager</h3>
+          <p>Assortiment de viandes au grill, parfait pour découvrir toute la palette Mi‑Tango.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/g-3.png" alt="Empanadas maison">
+        <div class="content">
+          <h3>Empanadas maison</h3>
+          <p>Croustillantes dehors, fondantes dedans. Un classique argentin qui met tout le monde d’accord.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/g-4.png" alt="Bife de chorizo">
+        <div class="content">
+          <h3>Bife de chorizo & chimichurri</h3>
+          <p>Cuisson précise, viande juteuse et sauce maison relevée comme il faut.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="eyebrow">Galerie</div>
+    <h2>Un aperçu en images</h2>
+    <p class="sub">Quelques photos de plats et de l’atmosphère du restaurant.</p>
+
+    <div class="masonry">
+      <figure><img src="images/g-1.png" alt="Photo Mi‑Tango 1"></figure><figure><img src="images/g-2.png" alt="Photo Mi‑Tango 2"></figure><figure><img src="images/g-3.png" alt="Photo Mi‑Tango 3"></figure><figure><img src="images/g-4.png" alt="Photo Mi‑Tango 4"></figure><figure><img src="images/g-5.png" alt="Photo Mi‑Tango 5"></figure><figure><img src="images/g-6.png" alt="Photo Mi‑Tango 6"></figure><figure><img src="images/g-7.png" alt="Photo Mi‑Tango 7"></figure><figure><img src="images/g-8.png" alt="Photo Mi‑Tango 8"></figure><figure><img src="images/g-9.png" alt="Photo Mi‑Tango 9"></figure><figure><img src="images/g-10.png" alt="Photo Mi‑Tango 10"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section soft-band" id="reviews">
+  <div class="container">
+    <div class="eyebrow">Ce que disent les clients</div>
+    <h2>Avis & ambiance</h2>
+
+    <div class="reviews">
+      <div class="review">
+        Viande argentine de grande qualité, grillée au feu avec une vraie maîtrise.
+        Le chimichurri est souvent cité comme l’un des meilleurs de Bruxelles.
+        <div class="who">Les habitués</div>
+      </div>
+      <div class="review">
+        Portions généreuses et cuisson demandée respectée. On vient pour le goût,
+        on reste pour l’accueil simple et chaleureux.
+        <div class="who">Clients TheFork</div>
+      </div>
+      <div class="review">
+        Une adresse discrète mais très romantique, parfaite pour un dîner à deux
+        ou une soirée entre amis autour d’une parrillada.
+        <div class="who">Avis en ligne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="eyebrow">Contact</div>
+    <h2>Nous trouver</h2>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-list">
+          <div><b>Adresse</b><br>Rue de Spa 31, 1000 Bruxelles</div>
+          <div><b>Téléphone</b><br><a href="tel:+32494687149">+32 494 68 71 49</a></div>
+          <div><b>Réservations</b><br><a href="https://www.thefork.be/restaurant/mi-tango-r60470" target="_blank" rel="noopener">Réserver sur TheFork</a></div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <a class="btn primary" href="https://www.thefork.be/restaurant/mi-tango-r60470" target="_blank" rel="noopener">Réserver</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mi%20Tango%20Rue%20de%20Spa%2031%201000%20Bruxelles" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe loading="lazy" allowfullscreen
+          src="https://www.google.com/maps?q=Mi%20Tango%20Rue%20de%20Spa%2031%201000%20Bruxelles&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© <span id="year"></span> Mi‑Tango — Bruxelles</div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger?.addEventListener('click', () => menu.classList.toggle('open'));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  function initHeroCarousel(){
+    const heroImages = ["images/hero-1.png","images/hero-2.png","images/hero-3.png"];
+    const slides = Array.from(document.querySelectorAll(".hero-slide"));
+    if(!slides.length) return;
+    const dotsWrap = document.getElementById("dots");
+    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".dotbtn")) : [];
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let index = 0, timer=null;
+
+    slides.forEach((s,i)=>{ s.style.backgroundImage = `url(${heroImages[i]})`; });
+
+    function showSlide(i){ index=(i+slides.length)%slides.length;
+      slides.forEach((s,k)=>s.classList.toggle("active",k===index));
+      dots.forEach((d,k)=>d.classList.toggle("active",k===index));
+    }
+    function next(){showSlide(index+1);}
+    function prev(){showSlide(index-1);}
+    function startAuto(){ stopAuto(); timer=setInterval(next,3000); }
+    function stopAuto(){ if(timer) clearInterval(timer); timer=null; }
+
+    nextBtn?.addEventListener("click",()=>{next();startAuto();});
+    prevBtn?.addEventListener("click",()=>{prev();startAuto();});
+    dots.forEach((d,i)=>d.addEventListener("click",()=>{showSlide(i);startAuto();}));
+
+    const hero=document.querySelector(".hero");
+    if(hero){ hero.addEventListener("mouseenter",stopAuto); hero.addEventListener("mouseleave",startAuto); }
+
+    showSlide(0);
+    requestAnimationFrame(startAuto);
+  }
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", initHeroCarousel);
+  else initHeroCarousel();
+</script>
+</body>
+</html>
